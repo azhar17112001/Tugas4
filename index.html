@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do List App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <div class="profile">
+          <div class="avatar" aria-hidden="true"></div>
+          <div>
+            <p class="profile__name" id="profileName">Azhar Taufiqurrahman</p>
+            <p class="profile__role" id="profileRole">
+              Fullstack Developer (Trainee)
+            </p>
+          </div>
+        </div>
+
+        <div class="timebox">
+          <p class="timebox__label">Time</p>
+          <p class="timebox__value" id="nowText">—</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h1 class="card__title">To-Do List</h1>
+        <p class="card__subtitle">
+          Tulis agenda, pilih prioritas, tentukan deadline, lalu kelola To Do &
+          Done.
+        </p>
+
+        <form id="taskForm" class="form">
+          <div class="form__row">
+            <div class="form__group form__group--grow">
+              <label for="taskText" class="label">Text Area</label>
+              <textarea
+                id="taskText"
+                class="textarea"
+                rows="3"
+                placeholder="Tulis tugas kamu di sini..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form__side">
+              <div class="form__group">
+                <label for="priority" class="label">Level Prioritas</label>
+                <select id="priority" class="select">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </div>
+
+              <div class="form__group">
+                <label for="dueDate" class="label">Due Date</label>
+                <input id="dueDate" class="input" type="date" />
+                <p class="hint">
+                  Boleh kosong. Kalau diisi & lewat tanggalnya → Overdue.
+                </p>
+              </div>
+
+              <button type="submit" class="btn btn--primary">Submit</button>
+              <button type="button" id="deleteAllBtn" class="btn btn--danger">
+                Delete All
+              </button>
+            </div>
+          </div>
+
+          <p class="msg" id="msg" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="board">
+        <div class="board__col">
+          <div class="board__head">
+            <h2 class="board__title">To Do</h2>
+            <span class="pill" id="todoCount">0</span>
+          </div>
+          <ul class="list" id="todoList"></ul>
+        </div>
+
+        <div class="board__col">
+          <div class="board__head">
+            <h2 class="board__title">Done</h2>
+            <span class="pill" id="doneCount">0</span>
+          </div>
+          <ul class="list" id="doneList"></ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
